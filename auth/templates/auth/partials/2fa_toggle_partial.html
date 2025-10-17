@@ -1,0 +1,34 @@
+<div class="p-4 mb-4 border border-dashed border-gray-3 rounded-1" id="twoFactorContainer">
+    <h6 class="fw-bolder">
+        <i class="bi bi-shield-lock me-2"></i>
+        Two-factor Authentication
+    </h6>
+    <div class="fs-12 text-muted text-truncate-3-line mt-2 mb-4">
+        Two-factor authentication is an enhanced security measure. Once enabled, you'll be required to give two types of identification when you log in. Email verification is supported.
+    </div>
+    
+    <div class="d-flex align-items-center justify-content-between">
+        <div class="form-check form-switch form-switch-sm">
+            <label class="form-check-label fw-500 text-dark c-pointer" for="twoFactorVerification">
+                Enable 2FA Verification
+            </label>
+            <input 
+                class="form-check-input c-pointer" 
+                type="checkbox" 
+                id="twoFactorVerification" 
+                {% if user.two_factor_enabled %}checked{% endif %}
+                hx-post="{% url 'auth:toggle_2fa' %}"
+                hx-target="#twoFactorContainer"
+                hx-swap="outerHTML"
+                hx-indicator="#twoFactorSpinner"
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+            >
+        </div>
+        
+        <div id="twoFactorSpinner" class="htmx-indicator">
+            <div class="spinner-border spinner-border-sm text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+</div>

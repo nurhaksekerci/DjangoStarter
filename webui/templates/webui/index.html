@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Starter | Profesyonel Web Geliştirme Başlangıcı</title>
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/images/favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'webui/css/style.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-rocket"></i>
+                <span>Django Starter</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#features" class="nav-link">Özellikler</a>
+                <a href="#demo" class="nav-link">Demo</a>
+                <a href="https://github.com/nurhaksekerci/DjangoStarter/" target="_blank" class="nav-link">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="{% url 'auth:login' %}" class="nav-btn">Giriş Yap</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Production Ready</span>
+                </div>
+                <h1 class="hero-title">
+                    Modern Django
+                    <span class="gradient-text">Geliştirme Kiti</span>
+                </h1>
+                <p class="hero-description">
+                    Profesyonel web uygulamaları için hazır authentication sistemi, 
+                    güvenlik katmanları ve modern UI bileşenleri ile donatılmış 
+                    tam özellikli Django starter projesi.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/auth/register/" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Hemen Başla
+                    </a>
+                    <a href="#demo" class="btn btn-secondary">
+                        <i class="fas fa-play"></i>
+                        Canlı Demo
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">Hazır Bileşen</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">⚡</span>
+                        <span class="stat-label">Hızlı Kurulum</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">🔒</span>
+                        <span class="stat-label">Güvenli</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="code-title">Django Starter</span>
+                    </div>
+                    <div class="code-content">
+                        <pre><code><span class="code-comment"># Django Starter ile başla</span>
+<span class="code-keyword">from</span> <span class="code-string">django_starter</span> <span class="code-keyword">import</span> <span class="code-function">magic</span>
+
+<span class="code-function">def</span> <span class="code-variable">create_awesome_app</span>():
+    <span class="code-keyword">return</span> <span class="code-string">"🚀 Production Ready!"</span>
+
+<span class="code-comment"># ✅ Authentication System</span>
+<span class="code-comment"># ✅ Security Features</span>
+<span class="code-comment"># ✅ Modern UI Components</span>
+<span class="code-comment"># ✅ Media & Static Handling</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Neden Django Starter?</h2>
+                <p>Modern web geliştirme için ihtiyacınız olan her şey hazır!</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Gelişmiş Güvenlik</h3>
+                    <p>2FA, session yönetimi, bruteforce koruması ve güvenlik logları ile tam korumalı authentication sistemi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Modern UI/UX</h3>
+                    <p>Responsive tasarım, HTMX entegrasyonu ve kullanıcı dostu arayüz bileşenleri.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Kolay Yapılandırma</h3>
+                    <p>Environment dosyaları, static/media handling ve production-ready ayarlar.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Kullanıcı Yönetimi</h3>
+                    <p>Profil yönetimi, avatar upload, email doğrulama ve admin paneli entegrasyonu.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Veritabanı Ready</h3>
+                    <p>Migrations hazır, custom user model ve ilişkisel veri yapıları kurgulanmış.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Production Ready</h3>
+                    <p>WhiteNoise, error handling, logging ve deployment için hazır yapılandırma.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <div class="demo-content">
+                <div class="demo-text">
+                    <h2>Canlı Demo'yu Deneyin</h2>
+                    <p>Django Starter'ın tüm özelliklerini canlı ortamda test edin. Kayıt olun, profil oluşturun ve admin paneline erişim sağlayın.</p>
+                    <div class="demo-features">
+                        <div class="demo-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Kullanıcı Kaydı & Girişi</span>
+                        </div>
+                        <div class="demo-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Profil Yönetimi</span>
+                        </div>
+                        <div class="demo-feature">
+                            <i class="fas fa-check"></i>
+                            <span>2FA Güvenliği</span>
+                        </div>
+                        <div class="demo-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Admin Dashboard</span>
+                        </div>
+                    </div>
+                    <a href="/auth/register/" class="btn btn-primary btn-large">
+                        <i class="fas fa-play"></i>
+                        Demo'yu Başlat
+                    </a>
+                </div>
+                <div class="demo-preview">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="browser-url">django-starter.demo</div>
+                        </div>
+                        <div class="browser-content">
+                            <div class="mockup-dashboard">
+                                <div class="mockup-sidebar">
+                                    <div class="mockup-menu"></div>
+                                    <div class="mockup-menu"></div>
+                                    <div class="mockup-menu active"></div>
+                                    <div class="mockup-menu"></div>
+                                </div>
+                                <div class="mockup-main">
+                                    <div class="mockup-header"></div>
+                                    <div class="mockup-cards">
+                                        <div class="mockup-card"></div>
+                                        <div class="mockup-card"></div>
+                                        <div class="mockup-card"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-rocket"></i>
+                    <span>Django Starter</span>
+                </div>
+                <div class="footer-links">
+                    <a href="{% url 'auth:login' %}">Giriş</a>
+                    <a href="{% url 'auth:register' %}">Kayıt</a>
+                    <a href="https://github.com/nurhaksekerci/DjangoStarter/" target="_blank">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Django Starter. Modern web geliştirme için hazır başlangıç kiti.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'webui/js/script.js' %}"></script>
+</body>
+</html>
